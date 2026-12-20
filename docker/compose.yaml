@@ -1,0 +1,27 @@
+# docker compose -f docker/compose.yaml up -d --build
+# Paths are relative to this folder; the repo root is "..".
+services:
+  comfyui:
+    image: comfyui-custom
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    # Host network keeps client IPs as-is for ComfyUI-Login's IP allowlist and serves on host port 8188.
+    network_mode: host
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ${MODELS_DIR:-../models}:/app/models
+      - ../custom_nodes:/app/custom_nodes
+      - ../input:/app/input
+      - ../output:/app/output
+      - ../user:/app/user
+      - ../login:/app/login
+      - ../wildcards:/app/wildcards
+      - ../data:/app/data
