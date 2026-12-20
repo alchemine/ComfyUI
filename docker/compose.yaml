@@ -1,7 +1,9 @@
 # docker compose -f docker/compose.yaml up -d --build
 # Paths are relative to this folder; the repo root is "..".
+name: comfyui
 services:
   comfyui:
+    container_name: comfyui
     image: comfyui-custom
     build:
       context: ..
