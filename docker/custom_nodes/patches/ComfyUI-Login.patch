@@ -41,27 +41,22 @@ index b4d4577..0000000
 -});
 \ No newline at end of file
 diff --git a/password.py b/password.py
-index d84d2d9..2dcad7e 100644
+index d84d2d9..bd42c71 100644
 --- a/password.py
 +++ b/password.py
-@@ -192,8 +192,22 @@ async def process_request(request, handler):
+@@ -192,8 +192,17 @@ async def process_request(request, handler):
          response.headers.setdefault('Cache-Control', 'no-cache')
      return response
  
-+DISTRIBUTED_WORKER_IPS = {"192.168.0.19", "100.73.222.86"}
-+DISTRIBUTED_MASTER_IPS = {"127.0.0.1", "192.168.0.212", "100.72.196.51"}
-+SELF_IPS = {"127.0.0.1", "127.0.1.1", "192.168.0.212"}
++# local-1 and local-2 (LAN, Tailscale): ComfyUI-Distributed master/worker and comfyui-api-pack call without credentials
++TRUSTED_IPS = {"127.0.0.1", "127.0.1.1", "192.168.0.19", "100.127.246.39", "192.168.0.212", "100.72.196.51"}
 +
  @web.middleware
  async def check_login_status(request: web.Request, handler):
-+    # ComfyUI-Distributed workers call back without credentials
-+    if request.path.startswith('/distributed/') and request.remote in DISTRIBUTED_WORKER_IPS:
++    if request.remote in TRUSTED_IPS:
 +        return await handler(request)
-+    # ComfyUI-Distributed load balance probes the master's own queue
-+    if request.method == 'GET' and request.path == '/prompt' and request.remote in DISTRIBUTED_MASTER_IPS:
-+        return await handler(request)
-+    # comfyui-api-pack ApiGenerate calls this server (local-2) without credentials
-+    if request.remote in SELF_IPS and (request.path in ('/prompt', '/view', '/upload/image') or request.path.startswith('/history/')):
++    # ComfyUI-Distributed panel probes each worker's queue from the browser without credentials
++    if request.method == 'GET' and request.path == '/prompt':
 +        return await handler(request)
 +
      # Skip authentication for specific paths
