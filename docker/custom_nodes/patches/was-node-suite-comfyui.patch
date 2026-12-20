@@ -1,0 +1,12 @@
+diff --git a/WAS_Node_Suite.py b/WAS_Node_Suite.py
+index 454d623..8c924a0 100644
+--- a/WAS_Node_Suite.py
++++ b/WAS_Node_Suite.py
+@@ -7504,7 +7504,6 @@ class WAS_Image_Save:
+                     img.save(output_file,
+                              pnginfo=exif_data, optimize=optimize_image)
+ 
+-                cstr(f"Image file saved to: {output_file}").msg.print()
+                 output_files.append(output_file)
+ 
+                 if show_history != 'true' and show_previews == 'true':

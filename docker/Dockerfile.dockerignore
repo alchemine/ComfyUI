@@ -16,6 +16,7 @@
 /previews
 /docs
 /data
+/docker/.env
 /web/extensions/*
 !/web/extensions/logging.js.example
 !/web/extensions/core
@@ -35,7 +36,3 @@ uv.lock
 /tests/issues
 **/.ruff_cache
 **/.pytest_cache
-
-# Build-only inputs; the Dockerfile reads them in the build stage and does not copy them to /app.
-!/custom/requirements-lock.txt
-!/custom_nodes/*/wheelhouse/*.whl

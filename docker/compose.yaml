@@ -2,15 +2,37 @@
 # Paths are relative to this folder; the repo root is "..".
 name: comfyui
 services:
+  # Installs the packs in docker/custom_nodes/packs.json that ../custom_nodes lacks, then exits; packs already there stay as they are.
+  custom-nodes:
+    container_name: comfyui-custom-nodes
+    image: comfyui
+    command: [python, /app/docker/custom_nodes/install.py]
+    volumes:
+      - ../custom_nodes:/app/custom_nodes
+      - ../docker:/app/docker:ro
   comfyui:
     container_name: comfyui
-    image: comfyui-custom
+    image: comfyui
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    # Host network keeps client IPs as-is for ComfyUI-Login's IP allowlist and serves on host port 8188.
+    # Host network keeps client IPs as-is for ComfyUI-Login's IP allowlist; the port is COMFYUI_PORT.
     network_mode: host
     restart: unless-stopped
+    depends_on:
+      custom-nodes:
+        condition: service_completed_successfully
+    command:
+      - python
+      - main.py
+      - --listen
+      - 0.0.0.0
+      - --port
+      - ${COMFYUI_PORT:-8188}
+      - --fast
+      - --disable-pinned-memory
+      - --gpu-only
+      - --enable-cors-header
     deploy:
       resources:
         reservations:
@@ -20,10 +42,10 @@ services:
               capabilities: [gpu]
     volumes:
       - ${MODELS_DIR:-../models}:/app/models
+      - ${OUTPUT_DIR:-../output}:/app/output
+      - ${WILDCARDS_DIR:-../wildcards}:/app/wildcards
+      - ${DATA_DIR:-../data}:/app/data
       - ../custom_nodes:/app/custom_nodes
       - ../input:/app/input
-      - ../output:/app/output
       - ../user:/app/user
       - ../login:/app/login
-      - ../wildcards:/app/wildcards
-      - ../data:/app/data

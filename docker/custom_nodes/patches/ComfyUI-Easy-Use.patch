@@ -1,0 +1,16 @@
+diff --git a/py/modules/layer_diffuse/attension_sharing.py b/py/modules/layer_diffuse/attension_sharing.py
+index 89904ee..c9b2fd7 100644
+--- a/py/modules/layer_diffuse/attension_sharing.py
++++ b/py/modules/layer_diffuse/attension_sharing.py
+@@ -249,7 +249,10 @@ class AttentionSharingUnit(torch.nn.Module):
+             @functools.wraps(func)
+             def forward(self, x, context=None, transformer_options={}):
+                 cls.transformer_options = transformer_options
+-                return func(self, x, context, transformer_options)
++                try:
++                    return func(self, x, context, transformer_options)
++                finally:
++                    cls.transformer_options = {}
+ 
+             return forward
+ 

@@ -1,0 +1,14 @@
+diff --git a/py/play_sound.py b/py/play_sound.py
+index 65f599d..58f30bb 100644
+--- a/py/play_sound.py
++++ b/py/play_sound.py
+@@ -26,7 +26,8 @@ class PlaySound:
+ 
+     CATEGORY = "utils"
+ 
+-    def IS_CHANGED(self, **kwargs):
++    @classmethod
++    def IS_CHANGED(cls, **kwargs):
+         return float("NaN")
+ 
+     def nop(self, any, mode, volume, file):

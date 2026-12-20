@@ -1,0 +1,26 @@
+diff --git a/modules/impact/util_nodes.py b/modules/impact/util_nodes.py
+index 1c94c48..379bb2c 100644
+--- a/modules/impact/util_nodes.py
++++ b/modules/impact/util_nodes.py
+@@ -51,7 +51,7 @@ class GeneralSwitch:
+         selected_index = int(kwargs['select'])
+         input_name = f"input{selected_index}"
+ 
+-        logging.info(f"SELECTED: {input_name}")
++        logging.debug(f"SELECTED: {input_name}")
+ 
+         if input_name in kwargs:
+             return [input_name]
+diff --git a/modules/impact/wildcards.py b/modules/impact/wildcards.py
+index 7fa94a5..a652ae1 100644
+--- a/modules/impact/wildcards.py
++++ b/modules/impact/wildcards.py
+@@ -987,7 +987,7 @@ def process_with_loras(wildcard_opt, model, clip, clip_encoder=None, seed=None,
+         pass3 = ['']
+ 
+     pass3_str = [f'[{x}]' for x in pass3]
+-    logging.info(f"CLIP: {str.join(' + ', pass3_str)}")
++    # logging.info(f"CLIP: {str.join(' + ', pass3_str)}")
+ 
+     result = None
+ 
