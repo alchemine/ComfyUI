@@ -42,6 +42,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=build --chown=1000:1000 /opt/venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
 
+# ComfyUI creates temp/ (and other folders without a volume) under /app at startup.
+RUN install -d -o 1000 -g 1000 /app
 WORKDIR /app
 COPY --chown=1000:1000 --exclude=custom --exclude=custom_nodes . /app
 
