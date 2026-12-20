@@ -11,7 +11,7 @@ services:
     # Host network keeps client IPs as-is for ComfyUI-Login's IP allowlist; the port is COMFYUI_PORT.
     network_mode: host
     restart: unless-stopped
-    # Before the command, install the packs in docker/custom_nodes/packs.json that ../custom_nodes lacks; packs already there stay as they are.
+    # Before the command, install the packs in docker/custom_nodes/packs.json that ../custom_nodes lacks, then copy docker/custom_nodes/files/ into every pack.
     entrypoint: [sh, -c, 'python /app/docker/custom_nodes/install.py && exec "$$@"', --]
     command:
       - python
