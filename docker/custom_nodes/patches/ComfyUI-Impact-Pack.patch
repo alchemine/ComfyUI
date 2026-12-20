@@ -1,3 +1,45 @@
+diff --git a/js/impact-pack.js b/js/impact-pack.js
+index 4d7d1db..1304dfc 100644
+--- a/js/impact-pack.js
++++ b/js/impact-pack.js
+@@ -275,6 +275,18 @@ api.addEventListener("executed", async (event) => {
+ 	}
+ });
+ 
++// ComfyUI-Distributed workers expand wildcards with their own cache, so refresh them too. Returns the names of workers that failed.
++async function refresh_distributed_workers() {
++	const res = await api.fetchApi('/distributed/config');
++	if (!res.ok)
++		return [];
++	const { buildWorkerUrl } = await import("../ComfyUI-Distributed/urlUtils.js");
++	const workers = (await res.json()).workers.filter(w => w.enabled && w.type !== "serverless");
++	const ok = await Promise.all(workers.map(w =>
++		fetch(buildWorkerUrl(w, '/impact/wildcards/refresh'), { mode: 'cors' }).then(r => r.ok, () => false)));
++	return workers.filter((w, i) => !ok[i]).map(w => w.name);
++}
++
+ app.registerExtension({
+ 	name: "Comfy.Impack",
+ 
+@@ -283,12 +295,14 @@ app.registerExtension({
+ 			id: 'refresh-impact-wildcard',
+ 			label: 'Impact: Refresh Wildcard',
+ 			function: async () => {
+-				await api.fetchApi('/impact/wildcards/refresh');
+-				await Promise.all([load_wildcards(), load_wildcard_status()]);
++				const [failed] = await Promise.all([
++					refresh_distributed_workers(),
++					api.fetchApi('/impact/wildcards/refresh').then(() => Promise.all([load_wildcards(), load_wildcard_status()]))
++				]);
+ 				app.extensionManager.toast.add({
+-					severity: 'info',
++					severity: failed.length ? 'warn' : 'info',
+ 					summary: 'Refreshed!',
+-					detail: 'Impact Wildcard List is refreshed!!',
++					detail: failed.length ? `Impact Wildcard List is refreshed, but not on: ${failed.join(', ')}` : 'Impact Wildcard List is refreshed!!',
+ 					life: 3000
+ 				});
+ 			}
 diff --git a/modules/impact/util_nodes.py b/modules/impact/util_nodes.py
 index 1c94c48..379bb2c 100644
 --- a/modules/impact/util_nodes.py
