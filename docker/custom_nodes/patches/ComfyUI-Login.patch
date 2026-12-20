@@ -41,7 +41,7 @@ index b4d4577..0000000
 -});
 \ No newline at end of file
 diff --git a/password.py b/password.py
-index d84d2d9..bd42c71 100644
+index d84d2d9..2cc14b0 100644
 --- a/password.py
 +++ b/password.py
 @@ -192,8 +192,17 @@ async def process_request(request, handler):
@@ -55,8 +55,8 @@ index d84d2d9..bd42c71 100644
  async def check_login_status(request: web.Request, handler):
 +    if request.remote in TRUSTED_IPS:
 +        return await handler(request)
-+    # ComfyUI-Distributed panel probes each worker's queue from the browser without credentials
-+    if request.method == 'GET' and request.path == '/prompt':
++    # From the browser without credentials: the ComfyUI-Distributed panel probes each worker's queue, and Impact's wildcard refresh reaches each worker
++    if request.method == 'GET' and request.path in ('/prompt', '/impact/wildcards/refresh'):
 +        return await handler(request)
 +
      # Skip authentication for specific paths
