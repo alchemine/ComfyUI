@@ -24,6 +24,9 @@ services:
       - --disable-pinned-memory
       - --gpu-only
       - --enable-cors-header
+      # Keep loader outputs across ComfyUI-Distributed's collect-only prompts; the count limit bounds VRAM held by cached outputs under --gpu-only.
+      - --cache-lru
+      - "100"
     deploy:
       resources:
         reservations:
