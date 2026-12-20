@@ -2,14 +2,6 @@
 # Paths are relative to this folder; the repo root is "..".
 name: comfyui
 services:
-  # Installs the packs in docker/custom_nodes/packs.json that ../custom_nodes lacks, then exits; packs already there stay as they are.
-  custom-nodes:
-    container_name: comfyui-custom-nodes
-    image: comfyui
-    command: [python, /app/docker/custom_nodes/install.py]
-    volumes:
-      - ../custom_nodes:/app/custom_nodes
-      - ../docker:/app/docker:ro
   comfyui:
     container_name: comfyui
     image: comfyui
@@ -19,9 +11,8 @@ services:
     # Host network keeps client IPs as-is for ComfyUI-Login's IP allowlist; the port is COMFYUI_PORT.
     network_mode: host
     restart: unless-stopped
-    depends_on:
-      custom-nodes:
-        condition: service_completed_successfully
+    # Before the command, install the packs in docker/custom_nodes/packs.json that ../custom_nodes lacks; packs already there stay as they are.
+    entrypoint: [sh, -c, 'python /app/docker/custom_nodes/install.py && exec "$$@"', --]
     command:
       - python
       - main.py
@@ -49,3 +40,4 @@ services:
       - ../input:/app/input
       - ../user:/app/user
       - ../login:/app/login
+      - ../docker:/app/docker:ro
