@@ -1,0 +1,90 @@
+diff --git a/py/dart/model.py b/py/dart/model.py
+index eec9db5..0e1031e 100644
+--- a/py/dart/model.py
++++ b/py/dart/model.py
+@@ -8,17 +8,20 @@ from .tokenizer.tokenizer import DartTokenizer
+ 
+ class DartModel:
+     def __init__(self, model_name):
++        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+         self.model = AutoModelForCausalLM.from_pretrained(
+             model_name, torch_dtype=torch.bfloat16
+-        )
++        ).to(self.device)
+ 
+     def generate(
+         self, tokenizer: DartTokenizer, prompt, seed, config=None, ban_tags=""
+     ):
+         self.set_seed(seed)
+ 
+-        inputs = tokenizer.tokenizer(prompt, return_tensors="pt").input_ids
+-        bad_words_ids = tokenizer.tokenizer.encode_plus(ban_tags).input_ids
++        inputs = tokenizer.tokenizer(prompt, return_tensors="pt").input_ids.to(
++            self.device
++        )
++        bad_words_ids = tokenizer.tokenizer._encode_plus(ban_tags).input_ids
+         if len(bad_words_ids) == 0:
+             bad_words_ids = None
+         else:
+@@ -39,7 +42,7 @@ class DartModel:
+                 do_sample=True,
+             )
+ 
+-        return outputs
++        return outputs.to("cpu")
+ 
+     # refer. https://github.com/huggingface/transformers/blob/6b1ff250842f52136d5159bb67a26b50ba01485d/examples/run_generation.py#L74
+     @classmethod
+diff --git a/py/dart/tokenizer/tokenizer_v2.py b/py/dart/tokenizer/tokenizer_v2.py
+index 9aa9807..6104cee 100644
+--- a/py/dart/tokenizer/tokenizer_v2.py
++++ b/py/dart/tokenizer/tokenizer_v2.py
+@@ -94,6 +94,13 @@ class DartTokenizerV2:
+                 section = []
+             elif token_id not in special_tokens:
+                 section.append(token_id)
++        # flush any trailing tokens that weren't terminated by an EOS token
++        if section:
++            sections.append(section)
++        # some EOS tokens may be missing (e.g. generation cut off by max length),
++        # so pad to the 3 expected sections to avoid IndexError
++        while len(sections) < 3:
++            sections.append([])
+         copyright_part = sections[0]
+         character_part = sections[1]
+         rating_part = [
+@@ -113,7 +120,7 @@ class DartTokenizerV2:
+             ]
+         ]
+         general_part = sections[2]
+-        print(sections)
++        # print(sections)
+ 
+         # separete people tags (1girl, 1boy, no humans...)
+         people_part, other_general_part = self.split_people_tokens_part(general_part)
+diff --git a/py/nodes/config.py b/py/nodes/config.py
+index c836624..8215c52 100644
+--- a/py/nodes/config.py
++++ b/py/nodes/config.py
+@@ -8,7 +8,7 @@ class DanbooruTagsTransformerGenerationConfig(BaseNode):
+             "required": {
+                 "max_new_tokens": (
+                     "INT",
+-                    {"default": 128, "min": 1, "max": 256, "step": 1},
++                    {"default": 128, "min": 1, "max": 512, "step": 1},
+                 ),
+                 "min_new_tokens": (
+                     "INT",
+diff --git a/py/nodes/generate.py b/py/nodes/generate.py
+index 48ddfd9..59c0912 100644
+--- a/py/nodes/generate.py
++++ b/py/nodes/generate.py
+@@ -69,7 +69,7 @@ class DanbooruTagsTransformerGenerate(BaseNode):
+         token_ids = outputs[0]
+ 
+         # remove tags
+-        remove_tag_token_ids = tokenizer.tokenizer.encode_plus(remove_tags).input_ids
++        remove_tag_token_ids = tokenizer.tokenizer._encode_plus(remove_tags).input_ids
+         token_ids = [token for token in token_ids if token not in remove_tag_token_ids]
+ 
+         if animagine_order:

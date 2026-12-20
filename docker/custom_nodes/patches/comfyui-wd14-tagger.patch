@@ -1,0 +1,13 @@
+diff --git a/wd14tagger.py b/wd14tagger.py
+index c88f583..78acaa8 100644
+--- a/wd14tagger.py
++++ b/wd14tagger.py
+@@ -190,7 +190,7 @@ class WD14Tagger:
+     CATEGORY = "image"
+ 
+     def tag(self, image, model, threshold, character_threshold, exclude_tags="", replace_underscore=False, trailing_comma=False):
+-        tensor = image*255
++        tensor = (image*255).cpu()
+         tensor = np.array(tensor, dtype=np.uint8)
+ 
+         pbar = comfy.utils.ProgressBar(tensor.shape[0])

@@ -1,0 +1,77 @@
+# Packages the comfyui image installs, compiled into docker/requirements.txt:
+#   uv pip compile docker/requirements.in -o docker/requirements.txt --python-version 3.12 --index-strategy unsafe-best-match --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple
+# Rerun it after an upstream merge or a change below; it keeps every version it does not need to move.
+# ComfyUI's own requirements.
+-r ../requirements.txt
+# Used by llama-cpp-python, which docker/Dockerfile builds separately.
+diskcache
+# Used by the custom node packs.
+aiohttp-session
+bcrypt
+cachetools
+chardet
+clip-interrogator
+cmake
+color-matcher
+cstr @ git+https://github.com/ltdrdata/cstr@0520c29a18a7a869a6e5983861d6f7a4c86f8e9b
+decord
+diffusers
+dill
+dynamicprompts
+fairscale
+fal-client
+ffmpy @ git+https://github.com/ltdrdata/ffmpy.git@f000737698b387ffaeab7cd871b0e9185811230d
+gguf
+gitpython
+glfw
+glitch-this
+google-cloud-storage
+google-genai
+googletrans
+groundingdino-py
+img2texture @ git+https://github.com/ltdrdata/img2texture.git@d6159abea44a0b2cf77454d3d46962c8b21eb9d3
+ipykernel
+lark
+librosa
+lxml-html-clean
+matrix-nio
+moviepy
+mss
+newspaper3k
+nvidia-cuda-cupti
+nvidia-cuda-nvrtc
+nvidia-cuda-runtime
+nvidia-cufft
+nvidia-cufile
+nvidia-curand
+nvidia-cusolver
+nvidia-nvtx
+ollama
+onnxruntime-gpu
+openai
+pdf2image
+peft
+piexif
+pilgram
+pip
+psd-tools
+pyarrow
+pygithub
+pymupdf
+pypdf2
+pysocks
+pytest
+pywavelets
+rembg
+reportlab
+rtmlib
+runwayml
+sam-2 @ git+https://github.com/facebookresearch/sam2@2b90b9f5ceec907a1c18123530e92e794ad901a4
+segment-anything
+sounddevice
+tipo-kgen
+toml
+torchaudio
+transparent-background
+uv
+webcolors

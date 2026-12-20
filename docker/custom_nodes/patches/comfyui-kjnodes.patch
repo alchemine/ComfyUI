@@ -1,0 +1,13 @@
+diff --git a/web/js/fillconnect.js b/web/js/fillconnect.js
+index 1903e41..e28ca1e 100644
+--- a/web/js/fillconnect.js
++++ b/web/js/fillconnect.js
+@@ -218,7 +218,7 @@ app.registerExtension({
+ 	keybindings: [
+ 		{
+ 			commandId: "KJNodes.fillConnectSelected",
+-			combo: { key: "f" },
++			combo: { key: "f", shift: true },
+ 			targetElementId: "graph-canvas",
+ 		},
+ 	],

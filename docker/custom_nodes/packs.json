@@ -1,0 +1,211 @@
+{
+  "Anima-Mod-Guidance-ComfyUI-Node": {
+    "git": "https://github.com/Anzhc/Anima-Mod-Guidance-ComfyUI-Node",
+    "commit": "45c0ef37cea9bbad123a00b48166c846932233f9"
+  },
+  "cg-use-everywhere": {
+    "git": "https://github.com/chrisgoringe/cg-use-everywhere",
+    "commit": "632ed7bb51bb18ceb03ccaefe1f34be8bd416500"
+  },
+  "Civicomfy": {
+    "git": "https://github.com/MoonGoblinDev/Civicomfy.git",
+    "commit": "3888cff0a14727c15c31fe545a68e378a1a5b11c"
+  },
+  "ComfyLiterals": {
+    "git": "https://github.com/M1kep/ComfyLiterals",
+    "commit": "bdddb08ca82d90d75d97b1d437a652e0284a32ac"
+  },
+  "comfyui-alchemine-pack": {
+    "git": "https://github.com/alchemine/comfyui-alchemine-pack.git",
+    "commit": "f02ddad09ada48d8f6fb1cb1f9e65c066caeb5df"
+  },
+  "ComfyUI-Anima-2.9B": {
+    "git": "https://github.com/gazingstars123/ComfyUI-Anima-2.9B.git",
+    "commit": "2de99f23e31ccf75d1a0f3d04c16ac5cfcd320e6"
+  },
+  "ComfyUI-Anima-TeaCache": {
+    "git": "https://github.com/CocyNoric/ComfyUI-Anima-TeaCache",
+    "commit": "bd786d796e6023d0f46cdcb298e885216a16ad23"
+  },
+  "comfyui-api-pack": {
+    "git": "https://github.com/alchemine/comfyui-api-pack.git",
+    "commit": "b232c33825b0f4ec5f14da0091047eb926962cf8"
+  },
+  "ComfyUI-Custom-Scripts": {
+    "git": "https://github.com/pythongosssss/ComfyUI-Custom-Scripts",
+    "commit": "609f3afaa74b2f88ef9ce8d939626065e3247469"
+  },
+  "comfyui-daam-pack": {
+    "git": "https://github.com/alchemine/comfyui-daam-pack.git",
+    "commit": "9a7b7ae4f21ab1ca1281fcc52570de5bea12935e"
+  },
+  "comfyui-danbooru-pack": {
+    "git": "https://github.com/alchemine/comfyui-danbooru-pack.git",
+    "commit": "8d39cb59731fc8cc80c4aef08ad2aad0f2893420"
+  },
+  "ComfyUI-Dart": {
+    "git": "https://github.com/nkchocoai/ComfyUI-Dart",
+    "commit": "953511a30e4896ba17840161ad4d9aeeaaa9e0bc"
+  },
+  "ComfyUI-DCW": {
+    "git": "https://github.com/namemechan/ComfyUI-DCW",
+    "commit": "1f6e18ac877d72fea681d3a4f9f9b703e90476fb"
+  },
+  "ComfyUI-Detail-Daemon": {
+    "git": "https://github.com/Jonseed/ComfyUI-Detail-Daemon",
+    "commit": "39206d10849584e0b6ded943faca4dcd8747beb7"
+  },
+  "ComfyUI-Distributed": {
+    "git": "https://github.com/robertvoy/ComfyUI-Distributed",
+    "commit": "9df1531b7830d3db70df45bceb2fe55ce18b0530"
+  },
+  "comfyui-dynamicprompts": {
+    "git": "https://github.com/adieyal/comfyui-dynamicprompts",
+    "commit": "3f2fff32358cf39e21b8b440ca87eac9a8e2bade"
+  },
+  "ComfyUI-Easy-Use": {
+    "git": "https://github.com/yolain/ComfyUI-Easy-Use",
+    "commit": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b"
+  },
+  "comfyui-enhance-pack": {
+    "git": "https://github.com/alchemine/comfyui-enhance-pack.git",
+    "commit": "1ef2d49b41946982843de1dbe33347046d685a1b"
+  },
+  "comfyui-evaluate-pack": {
+    "git": "https://github.com/alchemine/comfyui-evaluate-pack.git",
+    "commit": "c59f3df4fb26e0a9b181f2fa18f8c8848ec02d45"
+  },
+  "comfyui-evaluation-pack": {
+    "git": "https://github.com/alchemine/comfyui-evaluation-pack.git",
+    "commit": "84ad157b1e9957aed6d65614b87715d259eb68b4"
+  },
+  "comfyui-generator-pack": {
+    "git": "https://github.com/alchemine/comfyui-generator-pack.git",
+    "commit": "d4f212f3e0f5915f8f5640579dec86f4b6e87332"
+  },
+  "ComfyUI-GGUF": {
+    "git": "https://github.com/leejet/ComfyUI-GGUF",
+    "commit": "373048b8403a7820620065210a691263d4da0a61"
+  },
+  "ComfyUI-Impact-Pack": {
+    "git": "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
+    "commit": "429d0159ad429e64d2b3916e6e7be9c22d025c3c"
+  },
+  "comfyui-inspire-pack": {
+    "zip": "https://cdn.comfy.org/drltdata/comfyui-inspire-pack/1.23.0/node.zip",
+    "sha256": "ef9f93c4fa331f5ff29e0b455d1e190526f306d665e11ad867b2120f281aa01b"
+  },
+  "comfyui-kjnodes": {
+    "zip": "https://cdn.comfy.org/kijai/comfyui-kjnodes/1.4.7/node.zip",
+    "sha256": "e4ea2f6008be3fdd8c5b1d0ccbb44b279a0cd18d2a69a236e21d8aa6c698eaaa"
+  },
+  "comfyui-krea2-conditioning": {
+    "git": "https://github.com/huwhitememes/comfyui-krea2-conditioning.git",
+    "commit": "729cda4fade982988a375b01928f515458407a5c"
+  },
+  "ComfyUI-Krea2T-Enhancer": {
+    "git": "https://github.com/pekkAi-dev/ComfyUI-Krea2T-Enhancer",
+    "commit": "cf8895005540680306cd46e1faaf75f8902db794"
+  },
+  "ComfyUI-Login": {
+    "git": "https://github.com/liusida/ComfyUI-Login.git",
+    "commit": "3f09fcbd5e18470d5475d0b870646a4be75e9f25"
+  },
+  "ComfyUI-Manager": {
+    "git": "https://github.com/Comfy-Org/ComfyUI-Manager.git",
+    "commit": "2e93040db50ea96e7655e90c1ddbadcfa9a67811"
+  },
+  "ComfyUI-piFlow": {
+    "git": "https://github.com/Lakonik/ComfyUI-piFlow",
+    "commit": "4355cc47944e3dbfb175d5f4be3f5af0cfdc08f1"
+  },
+  "ComfyUI-ppm": {
+    "git": "https://github.com/pamparamm/ComfyUI-ppm",
+    "commit": "cb4a46ba9b0ebdb1f9a228a901bb958bfc8ed3ba"
+  },
+  "comfyui-realtime-lora": {
+    "zip": "https://cdn.comfy.org/shootthesound/comfyui-realtime-lora/2.1.9/node.zip",
+    "sha256": "a548ede835d6a00042d35f79a8f232d199f8264daa7ed93d8035427c0a4e4b1d"
+  },
+  "ComfyUI-RMBG": {
+    "git": "https://github.com/1038lab/ComfyUI-RMBG",
+    "commit": "d7402513f23f58db7d56754b02a4f51a148b4941"
+  },
+  "ComfyUI-Smart-Guides": {
+    "git": "https://github.com/nomadoor/ComfyUI-Smart-Guides.git",
+    "commit": "4ab7d0094261b3dbcb38024a8508af5fc5d31f4d"
+  },
+  "ComfyUI-SolAttn_triton": {
+    "git": "https://github.com/kijai/ComfyUI-SolAttn_triton",
+    "commit": "26d816ebd4f1e43a2c6e4d4759be3137f10a7a73"
+  },
+  "ComfyUI-Spark-H3": {
+    "zip": "https://github.com/zechengtang/Spark-H3/releases/download/comfyui-v0.2.0/ComfyUI-Spark-H3-0.2.0-linux-x86_64-sm86-cu130.zip",
+    "sha256": "ac1f20ad20fd8c0170149722c5c24abee170f20bd82c0ab87e93b9c469579f59",
+    "subdir": "ComfyUI-Spark-H3"
+  },
+  "ComfyUI-Spectrum-sdxl": {
+    "git": "https://github.com/ruwwww/ComfyUI-Spectrum-sdxl",
+    "commit": "b7ac6ca0b5d9333a6f19527f6b1b3dfa256cbadb"
+  },
+  "ComfyUI-SPEED": {
+    "git": "https://github.com/ruwwww/ComfyUI-SPEED",
+    "commit": "13418a080c2a5d5c17f7025fc91990a9dc68bd91"
+  },
+  "ComfyUI-VideoHelperSuite": {
+    "git": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
+    "commit": "4ee72c065db22c9d96c2427954dc69e7b908444b"
+  },
+  "ComfyUI-WD-Timm-Tagger": {
+    "zip": "https://cdn.comfy.org/bedovyy/ComfyUI-WD-Timm-Tagger/1.0.1/node.zip",
+    "sha256": "3d774020ae72eabb73b0f0d1d4e287822fcd8daac1b301a4e812ac4eeabfadcd"
+  },
+  "comfyui-wd14-tagger": {
+    "zip": "https://cdn.comfy.org/pythongosssss/comfyui-wd14-tagger/1.0.1/node.zip",
+    "sha256": "c2eaf71af870cb1bd83e2c39ca396e8cf34c2388cc966cb0714d2a49c307a2bd"
+  },
+  "ComfyUI_Fill-Nodes": {
+    "git": "https://github.com/filliptm/ComfyUI_Fill-Nodes",
+    "commit": "2f0d24e4d87ed628a8a2c952ac90d4b1ccb3b79f"
+  },
+  "ComfyUI_JPS-Nodes": {
+    "git": "https://github.com/JPS-GER/ComfyUI_JPS-Nodes",
+    "commit": "0e2a9aca02b17dde91577bfe4b65861df622dcaf"
+  },
+  "ComfyUI_StarNodes": {
+    "git": "https://github.com/Starnodes2024/ComfyUI_StarNodes",
+    "commit": "b10c3529d4f3b05041a2397ba5934db7679d6051"
+  },
+  "efficiency-nodes-comfyui": {
+    "git": "https://github.com/jags111/efficiency-nodes-comfyui",
+    "commit": "4579b7d6076b2870998a08f5d37883fbc8261ff2"
+  },
+  "efficiency-nodes-ED": {
+    "git": "https://github.com/NyaamZ/efficiency-nodes-ED",
+    "commit": "ed1afd510af336b4c32aad0e3d014ed7c2aa0d41"
+  },
+  "images-grid-comfy-plugin": {
+    "git": "https://github.com/LEv145/images-grid-comfy-plugin",
+    "commit": "852db490ef93702e1c68fe9774bdf65aaa7d3574"
+  },
+  "RES4LYF": {
+    "git": "https://github.com/ClownsharkBatwing/RES4LYF/",
+    "commit": "26036f647ca15d3048a193daf99a40cecfc3820d"
+  },
+  "rgthree-comfy": {
+    "git": "https://github.com/rgthree/rgthree-comfy",
+    "commit": "738105af5fb14e96fbecaf406dc356e284797e8c"
+  },
+  "sd-perturbed-attention": {
+    "git": "https://github.com/pamparamm/sd-perturbed-attention",
+    "commit": "904319bff623b185f15047e231a446d615ee48c6"
+  },
+  "was-node-suite-comfyui": {
+    "git": "https://github.com/ltdrdata/was-node-suite-comfyui",
+    "commit": "44de705818d4663fefefde57ffe0ea5a9ea39df4"
+  },
+  "z-tipo-extension": {
+    "git": "https://github.com/KohakuBlueleaf/z-tipo-extension",
+    "commit": "d6bbb86726e06f3e3ab60c804f811993dc740223"
+  }
+}
