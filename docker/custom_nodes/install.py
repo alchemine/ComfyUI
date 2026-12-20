@@ -1,6 +1,6 @@
 # Install every pack in packs.json that custom_nodes/ does not have yet, at the recorded commit or zip,
 # then apply patches/<pack>.patch and copy files/<pack>/. Packs already there are left as they are.
-# docker/compose.yaml runs it before the server starts: python /app/docker/custom_nodes/install.py
+# The comfyui service in docker/compose.yaml runs it each time the container starts, before the server.
 import hashlib
 import json
 import os
