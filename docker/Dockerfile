@@ -2,6 +2,14 @@
 # Build from the repo root: docker build -f docker/Dockerfile -t comfyui .
 # Folders git ignores (models, custom_nodes, user, ...) are not in the image; mount them under /app.
 
+# Layers go from rarely to often changed, so a rebuild makes, and other machines pull, only the last ones:
+# base packages (8 GB), comfy-* packages (300 MB, bumped by most upstream merges), code (60 MB).
+
+# Split so that bumping a comfy-* package leaves base.txt, and the layer installed from it, unchanged.
+FROM ubuntu:24.04 AS requirements
+COPY docker/requirements.txt /
+RUN grep '^comfy-' /requirements.txt > /comfy.txt && grep -v '^comfy-' /requirements.txt > /base.txt
+
 # CUDA 13.1 matches the cu130 torch index and wheels below; change them together.
 FROM nvidia/cuda:13.1.0-devel-ubuntu24.04 AS build
 
@@ -15,10 +23,10 @@ RUN python3.12 -m venv /opt/venv
 
 # docker/requirements.txt is compiled from docker/requirements.in and pins every package, so install it as-is.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=docker/requirements.txt,target=/tmp/requirements.txt \
+    --mount=type=bind,from=requirements,source=/base.txt,target=/tmp/base.txt \
     uv pip install --python /opt/venv/bin/python --no-deps --index-strategy unsafe-best-match \
         --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple \
-        -r /tmp/requirements.txt
+        -r /tmp/base.txt
 
 # spark-h3-kitchen is not on PyPI: take it from the ComfyUI-Spark-H3 pack release.
 # Must match the pack version in custom_nodes/ComfyUI-Spark-H3 (0.2.0); update the tag, checksum and wheel together.
@@ -44,6 +52,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Owned by the runtime user like the host venv: some packages write into site-packages at import (kgen/models).
 COPY --from=build --chown=1000:1000 /opt/venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
+USER 1000:1000
+RUN --mount=type=bind,from=ghcr.io/astral-sh/uv:0.12.10,source=/uv,target=/bin/uv \
+    --mount=type=bind,from=requirements,source=/comfy.txt,target=/tmp/comfy.txt \
+    uv pip install --python /opt/venv/bin/python --no-cache --no-deps -r /tmp/comfy.txt
+USER root
 
 # ComfyUI creates temp/ (and other folders without a volume) under /app at startup.
 RUN install -d -o 1000 -g 1000 /app

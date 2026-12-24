@@ -36,7 +36,8 @@ def bytesio_to_image_tensor(image_bytesio: BytesIO, mode: str | None = None) -> 
     if mode is None:
         mode = "RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB"
     image = image.convert(mode)
-    image_array = np.array(image).astype(np.float32) / 255.0
+    image_array = np.array(image, dtype=np.float32)
+    image_array /= 255.0
     return torch.from_numpy(image_array).unsqueeze(0)
 
 
@@ -397,6 +398,36 @@ def upscale_video_to_min_pixels(video: Input.Video, min_pixels: int) -> Input.Vi
     if scale_dims is None:
         return video
     return _apply_video_scale(video, scale_dims)
+
+
+def _get_video_rotation(video: Input.Video) -> int:
+    if isinstance(video, InputImpl.VideoFromComponents) or video.get_active_crop_rect() is not None:
+        return 0
+    with av.open(video.get_stream_source(), mode="r") as container:
+        try:
+            frame = next(container.decode(video=0), None)
+        except av.error.FFmpegError:
+            return 0
+    if frame is None or not frame.rotation:
+        return 0
+    y_scale = np.frombuffer(bytes(frame.side_data["DISPLAYMATRIX"]), dtype=np.int32)[4]
+    is_only_mirrored = abs(frame.rotation) == 180 and y_scale > 0
+    return 0 if is_only_mirrored else frame.rotation
+
+
+def bake_video_rotation(video: Input.Video) -> Input.Video:
+    """Re-encode a video that carries a rotation flag so that its frames are stored upright.
+
+    Returns the original video object untouched when it has no rotation or is only mirrored, when it is cropped
+    (saving re-encodes it upright anyway), and when the parts of a joined video would get different orientations.
+    """
+    parts = video.videos if isinstance(video, InputImpl.VideoFromList) else [video]
+    rotations = [_get_video_rotation(part) for part in parts]
+    if not any(rotations) or len({rotation % 180 for rotation in rotations}) > 1:
+        return video
+    output_buffer = BytesIO()
+    video.save_to(output_buffer, format=Types.VideoContainer.MP4, codec=Types.VideoCodec.H264, crf=18)
+    return InputImpl.VideoFromFile(output_buffer)
 
 
 def _apply_video_scale(video: Input.Video, scale_dims: tuple[int, int]) -> Input.Video:

@@ -1,10 +1,14 @@
-# docker compose -f docker/compose.yaml up -d --build
+# Run: docker compose -f docker/compose.yaml up -d
+#   Pulls the image tag below when this machine does not have it.
+# Publish, on one machine only: docker compose -f docker/compose.yaml build --push
+#   After rebuilding an existing tag, other machines need "docker compose -f docker/compose.yaml pull" before "up -d".
 # Paths are relative to this folder; the repo root is "..".
 name: comfyui
 services:
   comfyui:
     container_name: comfyui
-    image: comfyui
+    # The tag is the merged upstream version (git describe --tags); change it with every upstream merge.
+    image: alchemine/comfyui:v0.50.0-9-g934c2c68a
     build:
       context: ..
       dockerfile: docker/Dockerfile
